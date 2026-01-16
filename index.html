@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexicon - Premium Flashcards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <h1>Word Flash Card</h1>
+        </header>
+
+        <div class="card-container">
+            <div class="card" id="flashcard">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="content-wrapper">
+                            <span class="hint">Word</span>
+                            <h2 class="word" id="card-word">Loading...</h2>
+                            <div class="tap-instruction">
+                                <span>Tap to flip</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="content-wrapper">
+                            <span class="hint">Definition</span>
+                            <p class="definition" id="card-definition">...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-prev" class="control-btn" aria-label="Previous Card">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <div class="progress">
+                <span id="current-index">1</span> / <span id="total-count">--</span>
+            </div>
+
+            <button id="btn-next" class="control-btn" aria-label="Next Card">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="action-buttons">
+            <button id="btn-projects" class="secondary-btn">Projects</button>
+            <button id="btn-shuffle" class="secondary-btn">Shuffle</button>
+            <button id="btn-manage" class="secondary-btn">Manage List</button>
+            <button id="btn-add" class="add-btn">+ Add Card</button>
+        </div>
+    </main>
+
+    <!-- Add/Edit Card Modal -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-add-modal">&times;</span>
+            <h2 id="modal-title">Add New Card</h2>
+            <form id="add-card-form">
+                <div class="form-group">
+                    <label for="input-word">Word</label>
+                    <input type="text" id="input-word" required placeholder="e.g. Serendipity">
+                </div>
+                <div class="form-group">
+                    <label for="input-def">Definition</label>
+                    <textarea id="input-def" required placeholder="Meaning of the word..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="modal-submit-btn">Save Card</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Projects Modal -->
+    <div id="projects-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-projects-modal">&times;</span>
+            <h2>My Projects</h2>
+
+            <div class="new-project-form">
+                <input type="text" id="new-project-name" placeholder="New Project Name">
+                <button id="btn-create-project" class="submit-btn"
+                    style="width: auto; padding: 0.8rem 1.5rem;">Create</button>
+            </div>
+
+            <div class="project-list-container">
+                <ul id="project-list">
+                    <!-- Projects injected here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage List Modal -->
+    <div id="manage-modal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" id="close-manage-modal">&times;</span>
+            <h2>Manage Words</h2>
+            <div class="word-list-container">
+                <table id="word-list-table">
+                    <thead>
+                        <tr>
+                            <th>Word</th>
+                            <th>Definition</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="word-list-body">
+                        <!-- Items will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
